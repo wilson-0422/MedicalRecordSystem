@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='患者详情', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-person-badge text-primary"></i> 患者详情</h3>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6"><label class="fw-bold">姓名</label><p th:text="${patient.name}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">性别</label><p th:text="${patient.gender}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">出生日期</label><p th:text="${patient.birthDate}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">身份证号</label><p th:text="${patient.idCard}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">电话</label><p th:text="${patient.phone}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">血型</label><p><span class="badge bg-info" th:text="${patient.bloodType}">-</span></p></div>
+            <div class="col-12"><label class="fw-bold">地址</label><p th:text="${patient.address}">-</p></div>
+            <div class="col-12"><label class="fw-bold">过敏史</label><p th:text="${patient.allergyHistory} ?: '无'">-</p></div>
+        </div>
+    </div>
+    <div class="card-footer text-end">
+        <a th:href="@{/records/patient/{id}(id=${patient.id})}" class="btn btn-info"><i class="bi bi-journal-medical"></i> 查看病历</a>
+        <a th:href="@{/patients/{id}/edit(id=${patient.id})}" class="btn btn-warning"><i class="bi bi-pencil"></i> 编辑</a>
+        <a th:href="@{/patients}" class="btn btn-secondary">返回列表</a>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

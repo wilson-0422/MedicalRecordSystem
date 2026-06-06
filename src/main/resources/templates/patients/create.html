@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='新增/编辑患者', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-person-plus text-primary"></i> <span th:text="${patient != null ? '编辑患者' : '新增患者'}">新增患者</span></h3>
+</div>
+<div class="card">
+    <div class="card-body">
+        <form th:action="${patient != null ? @{'/patients/' + patient.id + '/edit'} : @{/patients/create}}" method="post" th:object="${patientDTO}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">姓名 <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{name}" class="form-control" required>
+                    <div th:if="${#fields.hasErrors('name')}" class="text-danger small" th:errors="*{name}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">性别 <span class="text-danger">*</span></label>
+                    <select th:field="*{gender}" class="form-select" required>
+                        <option value="">请选择</option>
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('gender')}" class="text-danger small" th:errors="*{gender}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">出生日期 <span class="text-danger">*</span></label>
+                    <input type="date" th:field="*{birthDate}" class="form-control" required>
+                    <div th:if="${#fields.hasErrors('birthDate')}" class="text-danger small" th:errors="*{birthDate}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">身份证号 <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{idCard}" class="form-control" required>
+                    <div th:if="${#fields.hasErrors('idCard')}" class="text-danger small" th:errors="*{idCard}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">电话</label>
+                    <input type="text" th:field="*{phone}" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">血型</label>
+                    <select th:field="*{bloodType}" class="form-select">
+                        <option value="">请选择</option>
+                        <option value="A">A型</option>
+                        <option value="B">B型</option>
+                        <option value="AB">AB型</option>
+                        <option value="O">O型</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">地址</label>
+                    <input type="text" th:field="*{address}" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">过敏史</label>
+                    <textarea th:field="*{allergyHistory}" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 保存</button>
+                <a th:href="@{/patients}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

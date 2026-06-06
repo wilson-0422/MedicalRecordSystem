@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='开具处方', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-prescription text-primary"></i> 开具处方</h3>
+</div>
+<div class="card">
+    <div class="card-body">
+        <form th:action="@{/prescriptions/create}" method="post" th:object="${prescriptionDTO}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">关联病历 <span class="text-danger">*</span></label>
+                    <select th:field="*{medicalRecordId}" class="form-select" required>
+                        <option value="">请选择病历</option>
+                        <option th:each="r : ${records}" th:value="${r.id}" th:text="${'病历#' + r.id + ' - ' + r.patient.name + ' - ' + r.chiefComplaint}">-</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('medicalRecordId')}" class="text-danger small" th:errors="*{medicalRecordId}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">药品名称 <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{drugName}" class="form-control" required>
+                    <div th:if="${#fields.hasErrors('drugName')}" class="text-danger small" th:errors="*{drugName}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">规格</label>
+                    <input type="text" th:field="*{specification}" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">用量 <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{dosage}" class="form-control" placeholder="如: 每次1片" required>
+                    <div th:if="${#fields.hasErrors('dosage')}" class="text-danger small" th:errors="*{dosage}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">频次 <span class="text-danger">*</span></label>
+                    <select th:field="*{frequency}" class="form-select" required>
+                        <option value="">请选择</option>
+                        <option value="每日1次">每日1次</option>
+                        <option value="每日2次">每日2次</option>
+                        <option value="每日3次">每日3次</option>
+                        <option value="每日4次">每日4次</option>
+                        <option value="睡前服用">睡前服用</option>
+                        <option value="必要时服用">必要时服用</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('frequency')}" class="text-danger small" th:errors="*{frequency}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">用法 <span class="text-danger">*</span></label>
+                    <select th:field="*{usageMethod}" class="form-select" required>
+                        <option value="">请选择</option>
+                        <option value="口服">口服</option>
+                        <option value="外用">外用</option>
+                        <option value="静脉注射">静脉注射</option>
+                        <option value="肌肉注射">肌肉注射</option>
+                        <option value="含服">含服</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('usageMethod')}" class="text-danger small" th:errors="*{usageMethod}"></div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">数量</label>
+                    <input type="number" th:field="*{quantity}" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">单位</label>
+                    <select th:field="*{unit}" class="form-select">
+                        <option value="盒">盒</option>
+                        <option value="瓶">瓶</option>
+                        <option value="片">片</option>
+                        <option value="支">支</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">天数</label>
+                    <input type="number" th:field="*{days}" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">备注</label>
+                    <textarea th:field="*{remark}" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 保存处方</button>
+                <a th:href="@{/prescriptions}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

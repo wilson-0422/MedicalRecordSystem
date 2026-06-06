@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='添加检查', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-clipboard2-plus text-primary"></i> 添加检查项目</h3>
+</div>
+<div class="card">
+    <div class="card-body">
+        <form th:action="@{/examinations/create}" method="post" th:object="${examination}">
+            <input type="hidden" name="recordId" th:value="${selectedRecordId}">
+            <div class="row g-3">
+                <div class="col-md-6" th:if="${selectedRecordId == null}">
+                    <label class="form-label">关联病历 <span class="text-danger">*</span></label>
+                    <select name="recordId" class="form-select" required>
+                        <option value="">请选择病历</option>
+                        <option th:each="r : ${records}" th:value="${r.id}" th:text="${'病历#' + r.id + ' - ' + r.patient.name}">-</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">检查名称 <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{examName}" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">检查类型</label>
+                    <select th:field="*{examType}" class="form-select">
+                        <option value="血常规">血常规</option>
+                        <option value="尿常规">尿常规</option>
+                        <option value="X光">X光</option>
+                        <option value="CT">CT</option>
+                        <option value="MRI">MRI</option>
+                        <option value="B超">B超</option>
+                        <option value="心电图">心电图</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">检查部位</label>
+                    <input type="text" th:field="*{examPart}" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">状态</label>
+                    <select th:field="*{status}" class="form-select">
+                        <option value="待检查">待检查</option>
+                        <option value="已完成">已完成</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">检查结果</label>
+                    <textarea th:field="*{examResult}" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">结论</label>
+                    <textarea th:field="*{conclusion}" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 保存</button>
+                <a th:href="@{/examinations}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='预约管理', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h3><i class="bi bi-calendar-check text-warning"></i> 预约管理</h3>
+    </div>
+    <a th:href="@{/appointments/create}" class="btn btn-primary"><i class="bi bi-calendar-plus"></i> 新建预约</a>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>ID</th><th>患者</th><th>医生</th><th>科室</th><th>日期</th><th>时间</th><th>状态</th><th>描述</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="a : ${appointments}">
+                    <td th:text="${a.id}">1</td>
+                    <td th:text="${a.patient.name}">-</td>
+                    <td th:text="${a.doctor.name}">-</td>
+                    <td th:text="${a.doctor.department.name}">-</td>
+                    <td th:text="${a.appointmentDate}">-</td>
+                    <td th:text="${a.appointmentTime}">-</td>
+                    <td><span class="badge" th:classappend="${a.status == '已预约' ? 'bg-primary' : (a.status == '已完成' ? 'bg-success' : 'bg-danger')}" th:text="${a.status}">-</span></td>
+                    <td th:text="${a.description}">-</td>
+                    <td class="action-btns">
+                        <th:block th:if="${a.status == '已预约'}">
+                            <form th:action="@{/appointments/{id}/status(id=${a.id})}" method="post" style="display:inline">
+                                <input type="hidden" name="status" value="已完成">
+                                <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-check-lg"></i></button>
+                            </form>
+                            <form th:action="@{/appointments/{id}/status(id=${a.id})}" method="post" style="display:inline">
+                                <input type="hidden" name="status" value="已取消">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i></button>
+                            </form>
+                        </th:block>
+                        <form th:action="@{/appointments/{id}/delete(id=${a.id})}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger confirm-delete"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${appointments == null || appointments.isEmpty()}" class="empty-state">
+        <i class="bi bi-calendar-check"></i>
+        <p>暂无预约记录</p>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

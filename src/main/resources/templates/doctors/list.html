@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='医生管理', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-heart-pulse text-success"></i> 医生管理</h3>
+</div>
+<div class="card p-3 mb-4">
+    <form th:action="@{/doctors}" method="get" class="row g-2">
+        <div class="col-md-4">
+            <select name="departmentId" class="form-select">
+                <option value="">全部科室</option>
+                <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}" th:selected="${d.id == selectedDepartmentId}">-</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary"><i class="bi bi-funnel"></i> 筛选</button>
+            <a th:href="@{/doctors}" class="btn btn-outline-secondary">重置</a>
+        </div>
+    </form>
+</div>
+<div class="row g-4">
+    <div class="col-md-6" th:each="d : ${doctors}">
+        <div class="card p-3">
+            <div class="d-flex">
+                <div class="me-3">
+                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white" style="width:50px;height:50px;font-size:1.5rem;">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1">
+                    <h5 class="mb-1" th:text="${d.name}">-</h5>
+                    <span class="badge bg-success" th:text="${d.title}">-</span>
+                    <span class="badge bg-info" th:text="${d.specialty}">-</span>
+                    <p class="text-muted small mt-2 mb-1" th:text="${d.department.name}">-</p>
+                    <p class="small text-muted" th:text="${d.introduction}">-</p>
+                    <a th:href="@{/doctors/{id}(id=${d.id})}" class="btn btn-sm btn-outline-primary">查看排班</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:if="${doctors == null || doctors.isEmpty()}" class="empty-state">
+    <i class="bi bi-heart-pulse"></i>
+    <p>暂无医生信息</p>
+</div>
+</th:block>
+</th:block>
+</html>

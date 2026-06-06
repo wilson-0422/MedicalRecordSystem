@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='病历详情', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-journal-text text-info"></i> 病历详情</h3>
+</div>
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0"><i class="bi bi-clipboard2"></i> 基本信息</h5></div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4"><label class="fw-bold">患者</label><p th:text="${record.patient.name}">-</p></div>
+            <div class="col-md-4"><label class="fw-bold">医生</label><p th:text="${record.doctor.name}">-</p></div>
+            <div class="col-md-4"><label class="fw-bold">科室</label><p th:text="${record.doctor.department.name}">-</p></div>
+            <div class="col-md-4"><label class="fw-bold">就诊类型</label><p><span class="badge bg-info" th:text="${record.recordType}">-</span></p></div>
+            <div class="col-md-4"><label class="fw-bold">就诊时间</label><p th:text="${#temporals.format(record.visitDate, 'yyyy-MM-dd HH:mm')}">-</p></div>
+            <div class="col-md-4"><label class="fw-bold">创建时间</label><p th:text="${#temporals.format(record.createdAt, 'yyyy-MM-dd HH:mm')}">-</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0"><i class="bi bi-file-text"></i> 就诊内容</h5></div>
+    <div class="card-body">
+        <div class="mb-3"><label class="fw-bold">主诉</label><p th:text="${record.chiefComplaint}">-</p></div>
+        <div class="mb-3"><label class="fw-bold">诊断</label><p th:text="${record.diagnosis} ?: '暂无'">-</p></div>
+        <div class="mb-3"><label class="fw-bold">现病史</label><p th:text="${record.presentIllness} ?: '暂无'">-</p></div>
+        <div class="mb-3"><label class="fw-bold">既往史</label><p th:text="${record.pastHistory} ?: '暂无'">-</p></div>
+        <div class="mb-3"><label class="fw-bold">体格检查</label><p th:text="${record.physicalExamination} ?: '暂无'">-</p></div>
+        <div class="mb-3"><label class="fw-bold">辅助检查</label><p th:text="${record.auxiliaryExamination} ?: '暂无'">-</p></div>
+        <div class="mb-3"><label class="fw-bold">治疗意见</label><p th:text="${record.treatmentOpinion} ?: '暂无'">-</p></div>
+        <div class="mb-3"><label class="fw-bold">医嘱</label><p th:text="${record.doctorAdvice} ?: '暂无'">-</p></div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-prescription2"></i> 处方记录</h5>
+        <a th:href="@{/prescriptions/create(recordId=${record.id})}" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i> 添加处方</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>药品</th><th>规格</th><th>用量</th><th>频次</th><th>用法</th><th>数量</th><th>天数</th><th>操作</th></tr></thead>
+            <tbody>
+                <tr th:each="p : ${prescriptions}">
+                    <td th:text="${p.drugName}">-</td>
+                    <td th:text="${p.specification}">-</td>
+                    <td th:text="${p.dosage}">-</td>
+                    <td th:text="${p.frequency}">-</td>
+                    <td th:text="${p.usageMethod}">-</td>
+                    <td th:text="${p.quantity}">-</td>
+                    <td th:text="${p.days}">-</td>
+                    <td>
+                        <form th:action="@{/prescriptions/{id}/delete(id=${p.id}, recordId=${record.id})}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger confirm-delete"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${prescriptions == null || prescriptions.isEmpty()}" class="p-3 text-center text-muted">暂无处方</div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-clipboard2-pulse"></i> 检查记录</h5>
+        <a th:href="@{/examinations/create(recordId=${record.id})}" class="btn btn-sm btn-warning"><i class="bi bi-plus"></i> 添加检查</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>检查名称</th><th>类型</th><th>部位</th><th>结果</th><th>结论</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody>
+                <tr th:each="e : ${examinations}">
+                    <td th:text="${e.examName}">-</td>
+                    <td th:text="${e.examType}">-</td>
+                    <td th:text="${e.examPart}">-</td>
+                    <td th:text="${e.examResult}">-</td>
+                    <td th:text="${e.conclusion}">-</td>
+                    <td><span class="badge" th:classappend="${e.status == '已完成' ? 'bg-success' : 'bg-warning'}" th:text="${e.status}">-</span></td>
+                    <td>
+                        <form th:action="@{/examinations/{id}/delete(id=${e.id}, recordId=${record.id})}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger confirm-delete"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${examinations == null || examinations.isEmpty()}" class="p-3 text-center text-muted">暂无检查记录</div>
+</div>
+
+<div class="text-end">
+    <a th:href="@{/records}" class="btn btn-secondary">返回列表</a>
+</div>
+</th:block>
+</th:block>
+</html>

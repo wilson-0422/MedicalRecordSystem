@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='医生详情', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-person-badge text-success"></i> 医生详情</h3>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6"><label class="fw-bold">姓名</label><p th:text="${doctor.name}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">性别</label><p th:text="${doctor.gender}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">职称</label><p><span class="badge bg-success" th:text="${doctor.title}">-</span></p></div>
+            <div class="col-md-6"><label class="fw-bold">专业</label><p><span class="badge bg-info" th:text="${doctor.specialty}">-</span></p></div>
+            <div class="col-md-6"><label class="fw-bold">科室</label><p th:text="${doctor.department.name}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">电话</label><p th:text="${doctor.phone}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">邮箱</label><p th:text="${doctor.email}">-</p></div>
+            <div class="col-md-6"><label class="fw-bold">每日最大预约数</label><p th:text="${doctor.maxAppointmentsPerDay}">-</p></div>
+            <div class="col-12"><label class="fw-bold">简介</label><p th:text="${doctor.introduction}">-</p></div>
+        </div>
+    </div>
+    <div class="card-footer text-end">
+        <a th:href="@{/appointments/create}" class="btn btn-primary"><i class="bi bi-calendar-plus"></i> 预约该医生</a>
+        <a th:href="@{/doctors}" class="btn btn-secondary">返回列表</a>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

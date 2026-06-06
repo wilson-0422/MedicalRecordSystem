@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='创建病历', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-journal-plus text-primary"></i> 创建病历</h3>
+</div>
+<div class="card">
+    <div class="card-body">
+        <form th:action="@{/records/create}" method="post" th:object="${medicalRecordDTO}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">患者 <span class="text-danger">*</span></label>
+                    <select th:field="*{patientId}" class="form-select" required>
+                        <option value="">请选择患者</option>
+                        <option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.name}">-</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('patientId')}" class="text-danger small" th:errors="*{patientId}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">医生 <span class="text-danger">*</span></label>
+                    <select th:field="*{doctorId}" class="form-select" required>
+                        <option value="">请选择医生</option>
+                        <option th:each="d : ${doctors}" th:value="${d.id}" th:text="${d.name + ' - ' + d.department.name}">-</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('doctorId')}" class="text-danger small" th:errors="*{doctorId}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">就诊类型</label>
+                    <select th:field="*{recordType}" class="form-select">
+                        <option value="初诊">初诊</option>
+                        <option value="复诊">复诊</option>
+                        <option value="急诊">急诊</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">就诊时间</label>
+                    <input type="datetime-local" th:field="*{visitDate}" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">主诉 <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{chiefComplaint}" class="form-control" required>
+                    <div th:if="${#fields.hasErrors('chiefComplaint')}" class="text-danger small" th:errors="*{chiefComplaint}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">诊断</label>
+                    <input type="text" th:field="*{diagnosis}" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">现病史</label>
+                    <textarea th:field="*{presentIllness}" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">既往史</label>
+                    <textarea th:field="*{pastHistory}" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">体格检查</label>
+                    <textarea th:field="*{physicalExamination}" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">辅助检查</label>
+                    <textarea th:field="*{auxiliaryExamination}" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">治疗意见</label>
+                    <textarea th:field="*{treatmentOpinion}" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">医嘱</label>
+                    <textarea th:field="*{doctorAdvice}" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> 保存病历</button>
+                <a th:href="@{/records}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

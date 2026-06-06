@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='首页 - 病历管理系统', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-house text-primary"></i> 系统首页</h3>
+    <p class="text-muted">欢迎使用病历管理系统</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-primary" th:text="${patientCount}">0</div>
+                    <div class="stat-label">患者总数</div>
+                </div>
+                <div class="stat-icon text-primary"><i class="bi bi-people"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: var(--success);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-success" th:text="${doctorCount}">0</div>
+                    <div class="stat-label">医生总数</div>
+                </div>
+                <div class="stat-icon text-success"><i class="bi bi-heart-pulse"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: var(--warning);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-warning" th:text="${appointmentCount}">0</div>
+                    <div class="stat-label">预约总数</div>
+                </div>
+                <div class="stat-icon text-warning"><i class="bi bi-calendar-check"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: var(--info);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-info" th:text="${recordCount}">0</div>
+                    <div class="stat-label">病历总数</div>
+                </div>
+                <div class="stat-icon text-info"><i class="bi bi-journal-medical"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="section-title"><i class="bi bi-lightning-charge text-warning"></i> 快捷操作</h5>
+            <div class="d-grid gap-2">
+                <a th:href="@{/patients/create}" class="btn btn-outline-primary"><i class="bi bi-person-plus"></i> 新增患者</a>
+                <a th:href="@{/appointments/create}" class="btn btn-outline-success"><i class="bi bi-calendar-plus"></i> 新建预约</a>
+                <a th:href="@{/records/create}" class="btn btn-outline-info"><i class="bi bi-journal-plus"></i> 创建病历</a>
+                <a th:href="@{/prescriptions/create}" class="btn btn-outline-warning"><i class="bi bi-prescription"></i> 开具处方</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="section-title"><i class="bi bi-clock-history text-info"></i> 最近预约</h5>
+            <div th:if="${recentAppointments != null && !recentAppointments.isEmpty()}">
+                <table class="table table-hover">
+                    <thead><tr><th>患者</th><th>医生</th><th>日期</th><th>状态</th></tr></thead>
+                    <tbody>
+                        <tr th:each="app : ${recentAppointments}">
+                            <td th:text="${app.patient.name}">-</td>
+                            <td th:text="${app.doctor.name}">-</td>
+                            <td th:text="${app.appointmentDate}">-</td>
+                            <td><span class="badge bg-primary" th:text="${app.status}">-</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:unless="${recentAppointments != null && !recentAppointments.isEmpty()}" class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <p>暂无预约记录</p>
+            </div>
+        </div>
+    </div>
+</div>
+</th:block>
+</th:block>
+</html>

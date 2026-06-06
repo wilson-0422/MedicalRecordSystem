@@ -1,0 +1,134 @@
+:root {
+  --primary: #0d6efd;
+  --success: #198754;
+  --danger: #dc3545;
+  --warning: #ffc107;
+  --info: #0dcaf0;
+}
+
+body {
+  background: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+}
+
+.stat-card {
+  border-left: 4px solid var(--primary);
+  padding: 1.25rem;
+}
+
+.stat-card .stat-icon {
+  font-size: 2rem;
+  opacity: .8;
+}
+
+.stat-card .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.stat-card .stat-label {
+  color: #6c757d;
+  font-size: .875rem;
+}
+
+.table {
+  vertical-align: middle;
+}
+
+.table th {
+  font-weight: 600;
+  color: #495057;
+  background: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: .5rem 1rem;
+}
+
+.btn-sm {
+  border-radius: 6px;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  padding: .5rem .75rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, .15);
+}
+
+.badge {
+  font-weight: 500;
+  padding: .35em .65em;
+  border-radius: 6px;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h3 {
+  font-weight: 700;
+  color: #212529;
+}
+
+.alert {
+  border-radius: 10px;
+  border: none;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #6c757d;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 1rem 0;
+  background: #fff;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+  color: #6c757d;
+  font-size: .875rem;
+}
+
+.action-btns .btn {
+  margin-right: .25rem;
+}
+
+.section-title {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 2px solid #e9ecef;
+}

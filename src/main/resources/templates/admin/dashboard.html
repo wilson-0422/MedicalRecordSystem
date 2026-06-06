@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{layout :: mainLayout(title='管理面板', content=~{::content})}">
+<th:block th:fragment="content">
+<div class="page-header">
+    <h3><i class="bi bi-speedometer2 text-primary"></i> 管理面板</h3>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-primary" th:text="${patientCount}">0</div>
+                    <div class="stat-label">患者总数</div>
+                </div>
+                <div class="stat-icon text-primary"><i class="bi bi-people"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: var(--success);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-success" th:text="${doctorCount}">0</div>
+                    <div class="stat-label">医生总数</div>
+                </div>
+                <div class="stat-icon text-success"><i class="bi bi-heart-pulse"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: var(--warning);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-warning" th:text="${departmentCount}">0</div>
+                    <div class="stat-label">科室总数</div>
+                </div>
+                <div class="stat-icon text-warning"><i class="bi bi-building"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: var(--info);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-value text-info" th:text="${recordCount}">0</div>
+                    <div class="stat-label">病历总数</div>
+                </div>
+                <div class="stat-icon text-info"><i class="bi bi-journal-medical"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><h5 class="mb-0"><i class="bi bi-calendar-check"></i> 全部预约</h5></div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>ID</th><th>患者</th><th>医生</th><th>科室</th><th>日期</th><th>时间</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="a : ${appointments}">
+                    <td th:text="${a.id}">1</td>
+                    <td th:text="${a.patient.name}">-</td>
+                    <td th:text="${a.doctor.name}">-</td>
+                    <td th:text="${a.doctor.department.name}">-</td>
+                    <td th:text="${a.appointmentDate}">-</td>
+                    <td th:text="${a.appointmentTime}">-</td>
+                    <td><span class="badge" th:classappend="${a.status == '已预约' ? 'bg-primary' : (a.status == '已完成' ? 'bg-success' : 'bg-danger')}" th:text="${a.status}">-</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a th:href="@{/h2-console}" target="_blank" class="btn btn-outline-dark"><i class="bi bi-database"></i> H2 数据库控制台</a>
+</div>
+</th:block>
+</th:block>
+</html>
